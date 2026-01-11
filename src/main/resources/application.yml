@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  base-url: https://semiconically-unslimmed-digna.ngrok-free.dev
+
+frontend:
+  base-url: http://localhost:3000
+
+spring:
+  application:
+    name: pleenk-marketplace
+  datasource:
+    url: jdbc:h2:mem:marketplace
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+pleenk:
+  api:
+    base-url: https://app.sandbox.pleenk.com
+    confidentiality-wallet: ${PLEENK_CONFIDENTIALITY_WALLET}
+    private-key: ${PLEENK_PRIVATE_KEY}
